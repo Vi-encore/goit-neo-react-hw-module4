@@ -1,9 +1,12 @@
 import { useState, useEffect } from "react";
-import { Toaster } from "react-hot-toast";
+import toast, { Toaster } from "react-hot-toast";
+import { BeatLoader } from "react-spinners";
 import fetchImg from "../api/api";
 import "./App.css";
 import SearchBar from "./SearchBar/SearchBar";
 import ImageGallery from "./ImageGallery/ImageGallery";
+import ShowMoreBtn from "./LoadMoreBtn/LoadMoreBtn";
+import ErrorMessage from "./ErrorMessage/ErrorMessage";
 
 function App() {
   const [page, setPage] = useState(1);
@@ -11,7 +14,7 @@ function App() {
   const [query, setQuery] = useState("");
   const [photos, setPhotos] = useState([]);
   const [error, setError] = useState(null);
-
+  const [isLoading, setIsLoading] = useState(false);
 
   async function handleSubmit(value) {
     setQuery(value);
@@ -19,37 +22,65 @@ function App() {
     setPage(1);
   }
 
+  function handleShowMore() {
+    const nextPage = page + 1;
+    setPage(nextPage);
+  }
+
   useEffect(() => {
     if (query === "") return;
 
     async function getData() {
       try {
-        setError(null); // Скидаємо попередню помилку перед новим запитом
-        // setIsLoading(true); // Бажано додати індикатор завантаження
+        setError(null);
+        setIsLoading(true);
 
         const data = await fetchImg(query, page);
-
-        setPhotos(data.results);
+        if (!data.total) {
+          toast.error("No images were found!", { duration: 2000 });
+          throw new Error("No images were found!");
+        }
+        setPhotos((photos) => [...photos, ...data.results]);
         setTotalPages(data.total_pages);
       } catch (error) {
-        // Axios ловить помилки тут
-        console.error("Помилка запиту:", error);
         setError(error.message || "Щось пішло не так");
+        console.error("Помилка запиту:", error.message);
       } finally {
-        // setIsLoading(false);
+        setIsLoading(false);
       }
     }
 
     getData();
   }, [query, page]);
 
+  useEffect(() => {
+    if (page > 1 && !isLoading && photos.length > 0) {
+      window.scrollTo({
+        top: document.documentElement.scrollHeight,
+        behavior: "smooth",
+      });
+    }
+  }, [photos, isLoading, page]);
+
   return (
     <>
       <Toaster />
       <SearchBar onSubmit={handleSubmit} />
-      <div>
+      {photos.length > 0 && !error ? (
         <ImageGallery photos={photos} />
-      </div>
+      ) : (
+        <ErrorMessage error={error}/>
+      )}
+      <BeatLoader
+        color="#28347e"
+        cssOverride={{ marginBottom: "20px" }}
+        size="30px"
+        loading={isLoading}
+      />
+
+      {photos.length > 0 && page < totalPages && !isLoading && !error && (
+        <ShowMoreBtn onShowMore={handleShowMore} />
+      )}
     </>
   );
 }

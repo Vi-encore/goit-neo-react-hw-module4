@@ -30,6 +30,8 @@ export default function SearchBar({ onSubmit }) {
           placeholder="Search images and photos"
           value={value}
           onChange={(e) => setValue(e.target.value)}
+          name="search"
+          id="search"
         />
         <button type="submit" className={css["submit-btn"]}>
           <IoIosSearch />

@@ -1,0 +1,19 @@
+.show-more-btn {
+  display: block;
+  margin: 0 auto 16px;
+
+  background-color: #3645ab;
+  border-radius: 4px;
+  padding: 8px 32px;
+  border: none;
+
+  transition: background-color 0.15s ease-in-out;
+}
+
+.show-more-btn:hover,
+.show-more-btn:focus,
+.show-more-btn:focus-visible {
+  background-color: #28347e;
+  border: none;
+  outline: none;
+}
