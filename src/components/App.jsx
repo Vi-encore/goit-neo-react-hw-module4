@@ -1,12 +1,16 @@
 import { useState, useEffect } from "react";
 import toast, { Toaster } from "react-hot-toast";
 import { BeatLoader } from "react-spinners";
+import Modal from "react-modal";
 import fetchImg from "../api/api";
 import "./App.css";
 import SearchBar from "./SearchBar/SearchBar";
 import ImageGallery from "./ImageGallery/ImageGallery";
 import ShowMoreBtn from "./LoadMoreBtn/LoadMoreBtn";
 import ErrorMessage from "./ErrorMessage/ErrorMessage";
+import ImageModal from "./ImageModal/ImageModal";
+
+Modal.setAppElement("#root");
 
 function App() {
   const [page, setPage] = useState(1);
@@ -15,6 +19,9 @@ function App() {
   const [photos, setPhotos] = useState([]);
   const [error, setError] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
+
+  const [modalInfo, setModalInfo] = useState(null);
 
   async function handleSubmit(value) {
     setQuery(value);
@@ -25,6 +32,16 @@ function App() {
   function handleShowMore() {
     const nextPage = page + 1;
     setPage(nextPage);
+  }
+
+  function handleModalOpen(info) {
+    setModalInfo(info);
+    setIsOpen(true);
+  }
+
+  function handleModalClose() {
+    setModalInfo(null);
+    setIsOpen(false);
   }
 
   useEffect(() => {
@@ -67,9 +84,9 @@ function App() {
       <Toaster />
       <SearchBar onSubmit={handleSubmit} />
       {photos.length > 0 && !error ? (
-        <ImageGallery photos={photos} />
+        <ImageGallery photos={photos} onOpenModal={handleModalOpen} />
       ) : (
-        <ErrorMessage error={error}/>
+        <ErrorMessage error={error} />
       )}
       <BeatLoader
         color="#28347e"
@@ -81,6 +98,7 @@ function App() {
       {photos.length > 0 && page < totalPages && !isLoading && !error && (
         <ShowMoreBtn onShowMore={handleShowMore} />
       )}
+      <ImageModal info={modalInfo} isOpen={isOpen} onClose={handleModalClose} />
     </>
   );
 }

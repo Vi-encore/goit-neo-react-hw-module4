@@ -1,15 +1,18 @@
-import css from './ImageCard.module.css'
+import css from "./ImageCard.module.css";
 
 export default function ImageCard({
   photo: {
-    id,
     alt_description,
     description,
     urls: { regular, small },
   },
+  onOpenModal,
 }) {
   return (
-    <div className={css['img-wrap']}>
+    <div
+      className={css["img-wrap"]}
+      onClick={() => onOpenModal({ regular, description, alt_description })}
+    >
       <img src={small} alt={alt_description} />
     </div>
   );
