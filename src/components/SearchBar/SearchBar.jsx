@@ -15,7 +15,7 @@ export default function SearchBar({ onSubmit }) {
         duration: 2000,
       });
     } else {
-      onSubmit(inputValue);
+      onSubmit(inputValue.trim());
     }
   }
 
