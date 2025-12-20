@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import css from "./ImageCard.module.css";
 
 export default function ImageCard({
@@ -17,3 +18,15 @@ export default function ImageCard({
     </div>
   );
 }
+
+ImageCard.propTypes = {
+  photo: PropTypes.shape({
+    alt_description: PropTypes.string.isRequired,
+    description: PropTypes.oneOfType([PropTypes.string, PropTypes.object]),
+    urls: PropTypes.shape({
+      regular: PropTypes.string.isRequired,
+      small: PropTypes.string.isRequired,
+    }),
+  }),
+  onOpenModal: PropTypes.func.isRequired,
+};

@@ -98,7 +98,7 @@ function App() {
       {photos.length > 0 && page < totalPages && !isLoading && !error && (
         <ShowMoreBtn onShowMore={handleShowMore} />
       )}
-      <ImageModal info={modalInfo} isOpen={isOpen} onClose={handleModalClose} />
+      <ImageModal info={modalInfo} isOpen={isOpen} onClose={handleModalClose} /> 
     </>
   );
 }

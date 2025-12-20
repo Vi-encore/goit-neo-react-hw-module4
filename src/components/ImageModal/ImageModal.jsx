@@ -1,4 +1,5 @@
 import Modal from "react-modal";
+import PropTypes from "prop-types";
 import css from "./ImageModal.module.css";
 
 const customStyles = {
@@ -19,29 +20,38 @@ const customStyles = {
 };
 
 export default function ImageModal({ info, isOpen, onClose }) {
-  if (!info) return;
-  
-  const { regular, description, alt_description } = info;
   return (
     <Modal
       isOpen={isOpen}
       onRequestClose={onClose}
       shouldCloseOnEsc={true}
       shouldCloseOnOverlayClick={true}
-      // preventScroll={true}
-      // className={css.modal}
       style={customStyles}
     >
-      <div className={css["modal-wrap"]}>
-        <div className={css["modal-img-wrap"]}>
-          <img
-            src={regular}
-            alt={alt_description}
-            className={css["modal-img"]}
-          />
+      {info && (
+        <div className={css["modal-wrap"]}>
+          <div className={css["modal-img-wrap"]}>
+            <img
+              src={info.regular}
+              alt={info.alt_description}
+              className={css["modal-img"]}
+            />
+          </div>
+          {info.description && (
+            <p className={css["modal-descr"]}>{info.description}</p>
+          )}
         </div>
-        {description && <p className={css["modal-descr"]}>{description}</p>}
-      </div>
+      )}
     </Modal>
   );
 }
+
+ImageModal.propTypes = {
+  info: PropTypes.shape({
+    regular: PropTypes.string.isRequired,
+    alt_description: PropTypes.string.isRequired,
+    description: PropTypes.oneOfType([PropTypes.string, PropTypes.object]),
+  }), 
+  isOpen: PropTypes.bool.isRequired,
+  onClose: PropTypes.func.isRequired, 
+};
