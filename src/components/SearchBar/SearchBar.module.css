@@ -1,0 +1,51 @@
+.header {
+  width: 100%;
+  padding: 10px 16px;
+
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+
+  background-color: #3645ab;
+}
+
+.form {
+  position: relative;
+}
+
+.input {
+  min-width: 400px;
+  height: 30px;
+  padding: 5px 10px 5px 40px;
+  outline: none;
+  border: none;
+  border-radius: 4px;
+}
+
+.submit-btn {
+  position: absolute;
+  background: none;
+  padding: 0;
+  left: 10px;
+  bottom: 1px;
+  font-size: 1.2em;
+  transition: color 0.15s ease-in-out;
+  border: none;
+}
+
+.submit-btn svg {
+  color: #242424;
+}
+
+.submit-btn:hover,
+.submit-btn:focus,
+.submit-btn:focus-visible {
+  outline: none;
+}
+
+.submit-btn:hover .submit-btn svg,
+.submit-btn:focus .submit-btn svg,
+.submit-btn:focus-visible .submit-btn svg {
+  color: black;
+}
